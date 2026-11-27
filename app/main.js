@@ -19,10 +19,10 @@ const loadModalModule = () => import('./modal.js');
 
 const NAV_ITEMS = [
   { route: '#/', label: 'Overview', short: 'Home', icon: '<rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/>' },
-  { route: '#/envelopes', label: 'Envelopes', short: 'Envelopes', icon: '<rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="M2 4l6 4.5L14 4"/>' },
+  { route: '#/envelopes', label: 'Envelopes & Sim', short: 'Envelopes', icon: '<rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="M2 4l6 4.5L14 4"/>' },
+  { route: '#/bills', label: 'Calendar & Split', short: 'Calendar', icon: '<rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M5 1.5v3M11 1.5v3M2 6.5h12"/>' },
   { route: '#/ledger', label: 'Transactions', short: 'Ledger', icon: '<path d="M2.5 4h11M2.5 8h11M2.5 12h7"/>' },
-  { route: '#/bills', label: 'Bills & Goals', short: 'Bills', icon: '<rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M5 1.5v3M11 1.5v3M2 6.5h12"/>' },
-  { route: '#/reports', label: 'Reports & Split', short: 'Reports', icon: '<path d="M3 13V8M8 13V4M13 13V6"/>' },
+  { route: '#/reports', label: 'Reports & Debt', short: 'Reports', icon: '<path d="M3 13V8M8 13V4M13 13V6"/>' },
 ];
 
 const store = createBudgetStore();

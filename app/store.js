@@ -1,6 +1,6 @@
 // Household ledger state store with localStorage persistence and dynamic seed hydration.
 
-const STORAGE_KEY = 'hearth_household_ledger_v1';
+const STORAGE_KEY = 'hearth_household_ledger_v2';
 
 export const MONTHS = [
   { id: '2026-09', label: 'Sep 2026', short: 'Sep', days: 30, elapsed: 30 },
@@ -102,6 +102,7 @@ export function createBudgetStore() {
       accountId: tx.accountId,
       type: tx.type,
       amount: Math.abs(Number(tx.amount)),
+      paidBy: tx.paidBy || 'a',
       note: (tx.note || '').trim(),
     });
     save();
@@ -167,9 +168,11 @@ export function createBudgetStore() {
   }
 
   function addBill({ name, dueDay, amount, categoryId, autopay }) {
+    const cleanName = name.trim();
     state.bills.push({
       id: `bill-${Date.now().toString(36)}`,
-      name: name.trim(),
+      name: cleanName,
+      short: cleanName.split(/\s+/).slice(0, 2).join(' ').slice(0, 10),
       dueDay: Math.min(31, Math.max(1, Math.round(Number(dueDay) || 1))),
       amount: Math.max(0, Number(amount) || 0),
       categoryId,

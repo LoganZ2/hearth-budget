@@ -57,9 +57,16 @@ export function openTransactionModal(modalRootEl, store, showToast, editingTx = 
               <option value="income" ${tx.categoryId === 'income' ? 'selected' : ''}>Household Income</option>
             </select>
           </div>
-          <div class="form-field full">
+          <div class="form-field">
             <label for="tx-acct">Account</label>
             <select id="tx-acct" class="field" name="accountId">${acctOptions}</select>
+          </div>
+          <div class="form-field">
+            <label for="tx-paidby">Paid By</label>
+            <select id="tx-paidby" class="field" name="paidBy">
+              <option value="a" ${(tx.paidBy || 'a') === 'a' ? 'selected' : ''}>${escapeHtml(state.partners.aName)}</option>
+              <option value="b" ${tx.paidBy === 'b' ? 'selected' : ''}>${escapeHtml(state.partners.bName)}</option>
+            </select>
           </div>
           <div class="form-field full">
             <label for="tx-note">Note (optional)</label>
